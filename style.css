@@ -1,0 +1,159 @@
+
+:root {
+  --gold:#d6b36a;
+  --light:#f3dda5;
+  --white:#fffdf7;
+  --muted:rgba(245,241,229,.65);
+  --border:rgba(214,179,106,.24);
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{min-height:100vh;background:#08090b;color:var(--white);font-family:'DM Sans',sans-serif;overflow-x:hidden}
+
+/* CINEMATIC SCENERY */
+.scenery{position:fixed;inset:0;width:100%;height:100vh;height:100dvh;z-index:-1;overflow:hidden;pointer-events:none;background:radial-gradient(ellipse at 75% 35%,rgba(135,104,54,.13),transparent 35%),linear-gradient(#08090c,#101114 65%,#191815)}
+.stars{position:absolute;inset:0;background-image:radial-gradient(1px 1px at 10% 18%,white,transparent),radial-gradient(1px 1px at 23% 35%,white,transparent),radial-gradient(1px 1px at 37% 12%,#e8d6ad,transparent),radial-gradient(1px 1px at 67% 10%,white,transparent),radial-gradient(1px 1px at 82% 25%,#f3dda5,transparent);background-size:350px 260px;animation:twinkle 5s infinite alternate}
+@keyframes twinkle{to{opacity:.35}}
+.moon{position:absolute;top:12%;right:13%;width:clamp(38px,6vw,75px);aspect-ratio:1;border-radius:50%;background:#f2dba4;box-shadow:0 0 50px rgba(231,195,119,.4)}
+.mountain{position:absolute;bottom:0;width:100%}
+.mountain-back{height:35%;background:#17191b;clip-path:polygon(0 65%,12% 38%,24% 65%,38% 24%,51% 63%,66% 28%,79% 66%,91% 35%,100% 57%,100% 100%,0 100%)}
+.mountain-middle{height:27%;background:#101113;clip-path:polygon(0 55%,15% 23%,29% 64%,45% 28%,59% 69%,74% 19%,88% 60%,100% 33%,100% 100%,0 100%)}
+.mountain-front{height:19%;background:linear-gradient(#0b0c0e,#050607);clip-path:polygon(0 38%,17% 65%,31% 35%,47% 72%,62% 39%,78% 66%,91% 29%,100% 49%,100% 100%,0 100%)}
+.horizon-glow{position:absolute;bottom:15%;width:100%;height:100px;background:radial-gradient(ellipse,rgba(177,132,57,.12),transparent 70%)}
+
+.app{position:relative;width:min(1160px,92%);margin:auto;padding:30px 0}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding-bottom:48px}
+.brand{display:flex;align-items:center;color:white;text-decoration:none;font-size:22px;font-weight:700;letter-spacing:4px}
+.brand-symbol{color:var(--gold);font-size:30px;margin-right:10px}
+.brand-dot,.footer-brand span{color:var(--gold)}
+.top-actions{display:flex;align-items:center;gap:15px}
+.live-indicator{font-size:10px;letter-spacing:1.5px;color:var(--muted)}
+.live-indicator i{display:inline-block;width:7px;height:7px;background:var(--gold);border-radius:50%;margin-right:7px;box-shadow:0 0 10px var(--gold)}
+.small-btn{border:1px solid var(--border);background:#101113;color:var(--light);padding:10px 17px;border-radius:30px;cursor:pointer}
+
+.intro{text-align:center;margin-bottom:30px}
+.eyebrow{color:var(--gold);font-size:10px;font-weight:700;letter-spacing:3px;margin-bottom:13px}
+.intro h1{font-family:'Playfair Display',serif;font-size:clamp(38px,6vw,65px);font-weight:500}
+.intro h1 em{color:var(--light)}
+.subheading{color:var(--muted);margin-top:12px;font-size:14px}
+
+.search-box{display:flex;align-items:center;gap:14px;max-width:650px;margin:auto;padding:8px 9px 8px 20px;border:1px solid rgba(214,179,106,.35);border-radius:50px;background:rgba(8,9,11,.85)}
+.search-icon{color:var(--gold);font-size:25px}
+.search-box input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:white;font:inherit;font-size:13px}
+.search-box input::placeholder{color:#88847b}
+.search-box button{border:0;border-radius:40px;padding:13px 23px;background:linear-gradient(135deg,#f3dda5,#c49a4e);color:#17130b;font-weight:700;cursor:pointer}
+.quick-actions{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:12px;margin:19px 0 8px}
+.location-btn{border:0;background:transparent;color:var(--light);cursor:pointer;font:inherit;font-size:12px}
+.recent-cities{display:flex;gap:7px;flex-wrap:wrap}
+.recent-cities button{border:1px solid var(--border);background:#101113;color:var(--muted);padding:6px 11px;border-radius:30px;font-size:10px;cursor:pointer}
+.status{min-height:20px;text-align:center;color:var(--light);font-size:12px;margin:8px 0}
+.status.error{color:#ff9d8e}
+
+.glass{background:linear-gradient(135deg,rgba(26,26,25,.72),rgba(7,8,10,.67));border:1px solid var(--border);border-radius:22px;backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);box-shadow:0 22px 60px rgba(0,0,0,.3),inset 0 1px rgba(255,255,255,.035)}
+
+.current-card{display:grid;grid-template-columns:1fr 1.1fr auto;align-items:center;gap:25px;padding:35px 40px;margin-top:22px;min-height:290px}
+.current-info h2{font-family:'Playfair Display',serif;font-size:31px;font-weight:500;margin:4px 0}
+.muted{color:var(--muted);font-size:12px}
+.local-time{color:var(--gold);font-size:11px;margin-top:6px}
+.temperature-row{display:flex;align-items:center;gap:15px;margin:17px 0 4px}
+.temperature{font-family:'Playfair Display',serif;font-size:clamp(65px,8vw,94px);line-height:1;color:var(--light)}
+.main-weather-icon{width:75px;height:75px}
+.main-weather-icon svg,.hour-icon svg,.day-icon svg{width:100%;height:100%}
+.current-info h3{font-size:17px;font-weight:500;text-transform:capitalize;margin:8px 0}
+.high-low{color:var(--light);font-size:12px;margin-top:10px}
+.updated{color:#928875;font-size:10px;margin-top:10px}
+.weather-art{display:flex;flex-direction:column;align-items:center}
+.weather-illustration{width:min(100%,280px)}
+.weather-illustration svg{width:100%;overflow:visible}
+.art-caption{font-size:8px;color:var(--muted);letter-spacing:2px;margin-top:8px}
+.float-cloud{animation:float 5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-8px)}}
+.sun-rays{transform-origin:150px 72px;animation:rotateSun 35s linear infinite}
+@keyframes rotateSun{to{transform:rotate(360deg)}}
+.rain-drop{animation:rainfall .9s linear infinite}
+@keyframes rainfall{0%{opacity:0;transform:translateY(-7px)}100%{opacity:1;transform:translateY(9px)}}
+.snow-flake{animation:float 3s ease-in-out infinite alternate}
+.sun-info{min-width:125px;display:flex;flex-direction:column;gap:15px;padding-left:24px;border-left:1px solid var(--border)}
+.sun-item{display:flex;align-items:center;gap:11px}
+.sun-icon{font-size:28px;color:var(--gold)}
+.sun-item p{color:var(--muted);font-size:11px;margin-bottom:4px}
+.sun-item strong{font-size:14px}
+.sun-divider{height:1px;background:var(--border)}
+
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:20px 0}
+.stat-card{padding:20px 22px;transition:.3s}
+.stat-card:hover{transform:translateY(-4px);border-color:rgba(214,179,106,.6)}
+.stat-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.stat-icon{color:var(--gold);font-size:23px}
+.stat-label{color:#8e8778;font-size:8px;letter-spacing:1.2px}
+.stat-card p{color:var(--muted);font-size:12px}
+.stat-card h3{font-size:23px;margin-top:7px;font-weight:600}
+.stat-note{display:block;margin-top:5px;color:var(--muted);font-size:10px}
+
+.forecast-section,.chart-section{padding:27px 30px;margin-bottom:20px}
+.section-heading{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:23px}
+.section-heading h2{font-family:'Playfair Display',serif;font-size:26px;font-weight:500}
+.section-index,.chart-badge{color:var(--gold);border:1px solid var(--border);padding:8px 12px;border-radius:30px;font-size:9px;letter-spacing:1px;white-space:nowrap}
+.hourly-list{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:10px}
+.hour-item{text-align:center;background:rgba(5,6,8,.45);border:1px solid rgba(214,179,106,.13);border-radius:14px;padding:15px 5px;transition:.25s}
+.hour-item:hover{border-color:var(--gold);transform:translateY(-4px)}
+.hour-item p{font-size:10px;color:var(--muted)}
+.hour-icon{display:block;width:42px;height:42px;margin:12px auto}
+.hour-item strong{font-size:15px;color:var(--light)}
+.daily-list{display:flex;flex-direction:column}
+.day-item{display:grid;grid-template-columns:1.2fr 55px 1.5fr 1fr;align-items:center;gap:15px;padding:13px 7px;border-bottom:1px solid rgba(214,179,106,.13)}
+.day-item:last-child{border:0}
+.day-name{font-size:13px}
+.day-icon{width:40px;height:40px}
+.day-condition{color:var(--muted);font-size:12px;text-transform:capitalize}
+.day-temp{text-align:right;font-size:14px}
+.day-temp span{color:var(--muted);font-weight:400;margin-left:7px}
+.chart-description{color:var(--muted);font-size:11px;margin-top:8px}
+.chart-wrap{position:relative;height:290px;width:100%}
+footer{text-align:center;padding:48px 15px 25px}
+.footer-brand{font-weight:700;font-size:19px;letter-spacing:4px;margin-bottom:15px}
+footer h2{font-family:'Playfair Display',serif;font-size:24px;font-weight:500}
+footer p{color:var(--muted);font-size:12px;margin:9px 0 19px}
+footer small{color:#777268;font-size:10px}
+
+@media(max-width:850px){
+.current-card{grid-template-columns:1fr 1fr}
+.sun-info{grid-column:1/-1;flex-direction:row;border-left:0;border-top:1px solid var(--border);padding:18px 0 0;justify-content:center}
+.sun-divider{width:1px;height:35px}
+.stats-grid{grid-template-columns:repeat(2,1fr)}
+.hourly-list{grid-template-columns:repeat(4,1fr)}
+}
+@media(max-width:560px){
+.app{width:92%;padding-top:20px}
+.topbar{padding-bottom:40px}
+.brand{font-size:17px;letter-spacing:3px}
+.live-indicator{display:none}
+.intro h1{font-size:39px}
+.subheading{font-size:12px}
+.search-box{padding-left:12px;gap:7px}
+.search-box input{font-size:11px}
+.search-box button{padding:12px 14px;font-size:11px}
+.current-card{grid-template-columns:1fr;padding:25px 20px;text-align:center}
+.temperature-row{justify-content:center}
+.weather-art{grid-row:2}
+.weather-illustration{max-width:230px}
+.sun-info{grid-column:auto}
+.stats-grid{gap:10px}
+.stat-card{padding:14px}
+.stat-card h3{font-size:19px}
+.stat-label{font-size:7px}
+.forecast-section,.chart-section{padding:22px 15px}
+.section-heading h2{font-size:21px}
+.section-index{font-size:7px;padding:7px}
+.hourly-list{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.hour-item{padding:12px 3px}
+.day-item{grid-template-columns:1fr 40px 1fr;gap:7px}
+.day-condition{display:none}
+.day-temp{font-size:12px}
+.chart-wrap{height:240px}
+footer h2{font-size:21px}
+}
+@media(prefers-reduced-motion:reduce){
+*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}

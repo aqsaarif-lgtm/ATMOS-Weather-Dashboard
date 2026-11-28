@@ -1,0 +1,176 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08090b">
+<title>ATMOS | Premium Weather Intelligence</title>
+<meta name="description" content="ATMOS premium global weather dashboard.">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2308090b'/%3E%3Cpath d='M50 12 88 83H12Z' fill='none' stroke='%23d6b36a' stroke-width='7'/%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="scenery">
+  <div class="stars"></div>
+  <div class="moon"></div>
+  <div class="mountain mountain-back"></div>
+  <div class="mountain mountain-middle"></div>
+  <div class="mountain mountain-front"></div>
+  <div class="horizon-glow"></div>
+</div>
+
+<main class="app">
+
+<header class="topbar">
+  <a class="brand" href="#">
+    <span class="brand-symbol">△</span>
+    ATMOS<span class="brand-dot">.</span>
+  </a>
+  <div class="top-actions">
+    <span class="live-indicator"><i></i> LIVE WEATHER</span>
+    <button id="unitBtn" class="small-btn">°C / °F</button>
+  </div>
+</header>
+
+<section class="intro">
+  <p class="eyebrow">YOUR PERSONAL WEATHER EXPERIENCE</p>
+  <h1>Weather, <em>beautifully.</em></h1>
+  <p class="subheading">A clearer perspective on the world around you.</p>
+</section>
+
+<form id="searchForm" class="search-box">
+  <span class="search-icon">⌕</span>
+  <input id="cityInput" placeholder="Search any city worldwide..." required>
+  <button type="submit">Explore →</button>
+</form>
+
+<div class="quick-actions">
+  <button id="locationBtn" class="location-btn">◎ Use my location</button>
+  <div id="recentCities" class="recent-cities"></div>
+</div>
+
+<p id="status" class="status" role="status"></p>
+
+<section class="current-card glass">
+  <div class="current-info">
+    <p class="eyebrow">CURRENT WEATHER</p>
+    <h2 id="cityName">Karachi, PK</h2>
+    <p id="dateText" class="muted">Loading local date...</p>
+    <p id="localTime" class="local-time">Local time: --:--</p>
+
+    <div class="temperature-row">
+      <span id="temperature" class="temperature">--°</span>
+      <span id="weatherIcon" class="main-weather-icon"></span>
+    </div>
+    <h3 id="condition">Loading weather...</h3>
+    <p id="feelsLike" class="muted">Feels like --°</p>
+    <p id="highLow" class="high-low">H: --° / L: --°</p>
+    <p id="lastUpdated" class="updated">Last updated: --</p>
+  </div>
+
+  <div class="weather-art">
+    <div id="weatherVisual" class="weather-illustration"></div>
+    <p class="art-caption">THE ATMOSPHERE, RIGHT NOW</p>
+  </div>
+
+  <div class="sun-info">
+    <div class="sun-item">
+      <span class="sun-icon">☼</span>
+      <div><p>Sunrise</p><strong id="sunrise">--:--</strong></div>
+    </div>
+    <div class="sun-divider"></div>
+    <div class="sun-item">
+      <span class="sun-icon">◒</span>
+      <div><p>Sunset</p><strong id="sunset">--:--</strong></div>
+    </div>
+  </div>
+</section>
+
+<section class="stats-grid">
+  <article class="glass stat-card">
+    <div class="stat-top"><span class="stat-icon">◌</span><span class="stat-label">01 / MOISTURE</span></div>
+    <p>Humidity</p><h3 id="humidity">--%</h3>
+  </article>
+  <article class="glass stat-card">
+    <div class="stat-top"><span class="stat-icon">〰</span><span class="stat-label">02 / AIRFLOW</span></div>
+    <p>Wind Speed</p><h3 id="wind">--</h3>
+  </article>
+  <article class="glass stat-card">
+    <div class="stat-top"><span class="stat-icon">◉</span><span class="stat-label">03 / PRESSURE</span></div>
+    <p>Atmospheric Pressure</p><h3 id="pressure">-- hPa</h3>
+  </article>
+  <article class="glass stat-card">
+    <div class="stat-top"><span class="stat-icon">◎</span><span class="stat-label">04 / VISIBILITY</span></div>
+    <p>Visibility</p><h3 id="visibility">-- km</h3>
+  </article>
+  <article class="glass stat-card">
+    <div class="stat-top"><span class="stat-icon">♨</span><span class="stat-label">05 / COMFORT</span></div>
+    <p>Feels Like</p><h3 id="feelsStat">--°</h3>
+  </article>
+  <article class="glass stat-card">
+    <div class="stat-top"><span class="stat-icon">✧</span><span class="stat-label">06 / AIR QUALITY</span></div>
+    <p>Air Quality</p><h3 id="airQuality">--</h3>
+    <small id="airQualityNote" class="stat-note">Awaiting data</small>
+  </article>
+  <article class="glass stat-card">
+    <div class="stat-top"><span class="stat-icon">♧</span><span class="stat-label">07 / MOISTURE</span></div>
+    <p>Dew Point</p><h3 id="dewPoint">--°</h3>
+  </article>
+  <article class="glass stat-card">
+    <div class="stat-top"><span class="stat-icon">➤</span><span class="stat-label">08 / DIRECTION</span></div>
+    <p>Wind Direction</p><h3 id="windDirection">--</h3>
+    <small id="windDegree" class="stat-note">--°</small>
+  </article>
+  <article class="glass stat-card">
+    <div class="stat-top"><span class="stat-icon">☀</span><span class="stat-label">09 / SUN EXPOSURE</span></div>
+    <p>UV Index</p><h3 id="uvIndex">Unavailable</h3>
+    <small class="stat-note">Requires supported UV data</small>
+  </article>
+</section>
+
+<section class="glass forecast-section">
+  <div class="section-heading">
+    <div><p class="eyebrow">THE HOURS AHEAD</p><h2>24-Hour Forecast</h2></div>
+    <span class="section-index">01 — HOURLY</span>
+  </div>
+  <div id="hourlyForecast" class="hourly-list"></div>
+</section>
+
+<section class="glass forecast-section">
+  <div class="section-heading">
+    <div><p class="eyebrow">LOOK INTO THE FUTURE</p><h2>5-Day Forecast</h2></div>
+    <span class="section-index">02 — WEEKLY</span>
+  </div>
+  <div id="dailyForecast" class="daily-list"></div>
+</section>
+
+<section class="glass chart-section">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">WEATHER INTELLIGENCE</p>
+      <h2>Temperature Analytics</h2>
+      <p class="chart-description">Temperature and feels-like trends over 24 hours.</p>
+    </div>
+    <span class="chart-badge">LIVE DATA</span>
+  </div>
+  <div class="chart-wrap"><canvas id="weatherChart"></canvas></div>
+</section>
+
+<footer>
+  <div class="footer-brand">ATMOS<span>.</span></div>
+  <h2>Stay in tune with the atmosphere.</h2>
+  <p>Designed for a world that never stops changing.</p>
+  <small>Weather data powered by OpenWeatherMap.</small>
+</footer>
+
+</main>
+<script src="script.js"></script>
+</body>
+</html>
